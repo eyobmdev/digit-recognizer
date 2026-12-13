@@ -50,3 +50,10 @@ def flatten(X):
 
 def add_channel(X):
     return X[..., np.newaxis]
+
+
+def batches(X, y, batch_size, rng):
+    idx = rng.permutation(len(X))
+    for start in range(0, len(X), batch_size):
+        b = idx[start:start + batch_size]
+        yield X[b], y[b]
