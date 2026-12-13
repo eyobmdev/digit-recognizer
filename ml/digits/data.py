@@ -31,3 +31,12 @@ def load_mnist():
     X_test = read_images("t10k-images.idx3-ubyte")
     y_test = read_labels("t10k-labels.idx1-ubyte")
     return X_train, y_train, X_test, y_test
+
+
+def split_val(X, y, frac=0.1, seed=42):
+    rng = np.random.default_rng(seed)
+    idx = rng.permutation(len(X))
+    n_val = int(len(X) * frac)
+    val_idx = idx[:n_val]
+    train_idx = idx[n_val:]
+    return X[train_idx], y[train_idx], X[val_idx], y[val_idx]
