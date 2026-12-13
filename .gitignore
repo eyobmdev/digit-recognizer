@@ -5,4 +5,5 @@ artifacts/
 .venv/
 __pycache__/
 .DS_Store
-*.ipynb_checkpoints
+*.ipynb_checkpointstest.ipynb
+test.ipynb
