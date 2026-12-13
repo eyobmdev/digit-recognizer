@@ -1,1 +1,8 @@
 ./ml/.env
+ml/data/mnist/
+ml/data/mnist_images/
+artifacts/
+.venv/
+__pycache__/
+.DS_Store
+*.ipynb_checkpoints
