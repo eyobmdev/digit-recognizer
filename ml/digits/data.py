@@ -23,3 +23,11 @@ def read_labels(filename):
     if magic != 2049:
         raise ValueError("not a labels file")
     return np.frombuffer(raw, dtype=np.uint8, offset=8)
+
+
+def load_mnist():
+    X_train = read_images("train-images.idx3-ubyte")
+    y_train = read_labels("train-labels.idx1-ubyte")
+    X_test = read_images("t10k-images.idx3-ubyte")
+    y_test = read_labels("t10k-labels.idx1-ubyte")
+    return X_train, y_train, X_test, y_test
