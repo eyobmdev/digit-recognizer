@@ -40,3 +40,13 @@ def split_val(X, y, frac=0.1, seed=42):
     val_idx = idx[:n_val]
     train_idx = idx[n_val:]
     return X[train_idx], y[train_idx], X[val_idx], y[val_idx]
+
+
+def to_float(X):
+    return X.astype(np.float32) / 255.0
+
+def flatten(X):
+    return X.reshape(len(X), -1)
+
+def add_channel(X):
+    return X[..., np.newaxis]
