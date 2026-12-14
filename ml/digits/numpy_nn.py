@@ -16,6 +16,12 @@ def init_params(layer_sizes, seed=42):
 # init_params([784, 128, 64, 10])
 
 
+def cross_entropy(probs, y):
+    correct_props = probs(np.arange(len(y)), y)
+    losses = -np.log(correct_props + 1e-12)
+    return np.mean(losses)
+
+
 def softmax(logits):
     ze = np.exp(logits - np.max(logits))
     z = ze / np.sum(ze) 
@@ -39,4 +45,6 @@ def forward(params, X):
 params = init_params([784, 128, 64, 10])
 X_dummy = np.random.default_rng().standard_normal((1, 784))
 
-print(forward(params, X_dummy))
+print(forward(params, X_dummy).shape)
+
+# def backward(params, cache, probs, y):
