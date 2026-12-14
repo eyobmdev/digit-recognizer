@@ -14,6 +14,11 @@ def init_params(layer_sizes, seed):
         params[f"b{i+1}"] = np.zeros(layer_sizes[i + 1])
 
     return params
-
-
 params = init_params([784, 128, 64, 10], 42)
+
+
+def softmax(logits):
+    ze = np.exp(logits - np.max(logits))
+    z = ze / np.sum(ze) 
+    return z
+print(softmax([1000, 999, 998]))
