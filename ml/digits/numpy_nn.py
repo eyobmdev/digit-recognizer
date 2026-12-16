@@ -16,6 +16,10 @@ def init_params(layer_sizes, seed=42):
     return params
 
 
+def relu(Z):
+    return np.maximum(0, Z)
+
+
 def cross_entropy(probs, y):
     correct_props = probs(np.arange(len(y)), y)
     losses = -np.log(correct_props + 1e-12)
