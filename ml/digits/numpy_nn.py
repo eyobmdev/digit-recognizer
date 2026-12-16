@@ -20,6 +20,10 @@ def relu(Z):
     return np.maximum(0, Z)
 
 
+def relu_grad(Z):
+    return (Z > 0).astype(np.float64)
+
+
 def cross_entropy(probs, y):
     correct_props = probs(np.arange(len(y)), y)
     losses = -np.log(correct_props + 1e-12)
