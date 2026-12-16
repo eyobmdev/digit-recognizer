@@ -6,14 +6,14 @@ def init_params(layer_sizes, seed=42):
     params = {}
 
     for i in range(len(layer_sizes) - 1):
-        params[f"W{i+1}"] = (
-            rng.standard_normal((layer_sizes[i], layer_sizes[i + 1]))
-            * np.sqrt(2 / layer_sizes[i])
-        )
-        params[f"b{i+1}"] = np.zeros(layer_sizes[i + 1])
+        in_size = layer_sizes[i]
+        out_size = layer_sizes[i + 1]
+
+        params[f"W{i + 1}"] = rng.standard_normal((in_size, out_size)) * np.sqrt(2 / in_size)
+
+        params[f"b{i + 1}"] = np.zeros(out_size)
 
     return params
-# init_params([784, 128, 64, 10])
 
 
 def cross_entropy(probs, y):
