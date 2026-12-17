@@ -31,10 +31,11 @@ def cross_entropy(probs, y):
 
 
 def softmax(logits):
-    ze = np.exp(logits - np.max(logits))
-    z = ze / np.sum(ze) 
-    return z
-# print(softmax([1000, 999, 998]))
+    logits = np.asarray(logits, dtype=np.float64)
+
+    shifted = logits - np.max(logits, axis=-1, keepdims=True)
+    exp = np.exp(shifted)
+    return exp / np.sum(exp, axis=-1, keepdims=True)
 
 def ReLu(z):
     return np.maximum(0,z)
