@@ -43,13 +43,16 @@ def cross_entropy(probs, y):
 
 
 def forward(params, X):
-    A_prev = X
-    num_layers = len(params) // 2
+    cache = {"A0": X}
+    L = len(params) // 2   
 
-    for l in range(1, num_layers):
-        Z = A_prev @ params[f"W{l}"] + params[f"b{l}"]
-        A_prev = ReLu(Z)
+    for l in range(1, L + 1):
+        Z = cache[f"A{l - 1}"] @ params[f"W{l}"] + params[f"b{l}"]
+        cache[f"Z{l}"] = Z
 
-    return A_prev @ params[f"W{num_layers}"] + params[f"b{num_layers}"]
+        if l < L:                 
+            cache[f"A{l}"] = relu(Z)
+
+    return cache[f"Z{L}"], cache
 
 
