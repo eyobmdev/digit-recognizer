@@ -24,12 +24,6 @@ def relu_grad(Z):
     return (Z > 0).astype(np.float64)
 
 
-def cross_entropy(probs, y):
-    correct_props = probs(np.arange(len(y)), y)
-    losses = -np.log(correct_props + 1e-12)
-    return np.mean(losses)
-
-
 def softmax(logits):
     logits = np.asarray(logits, dtype=np.float64)
 
@@ -37,8 +31,16 @@ def softmax(logits):
     exp = np.exp(shifted)
     return exp / np.sum(exp, axis=-1, keepdims=True)
 
-def ReLu(z):
-    return np.maximum(0,z)
+
+def cross_entropy(probs, y):
+    probs = np.asarray(probs, dtype=np.float64)
+    y = np.asarray(y)
+
+    correct = probs[np.arange(len(y)), y]
+    losses = -np.log(correct + 1e-12)
+
+    return np.mean(losses)
+
 
 def forward(params, X):
     A_prev = X
@@ -51,9 +53,3 @@ def forward(params, X):
     return A_prev @ params[f"W{num_layers}"] + params[f"b{num_layers}"]
 
 
-params = init_params([784, 128, 64, 10])
-X_dummy = np.random.default_rng().standard_normal((1, 784))
-
-print(forward(params, X_dummy).shape)
-
-# def backward(params, cache, probs, y):
