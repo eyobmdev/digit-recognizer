@@ -56,3 +56,24 @@ def forward(params, X):
     return cache[f"Z{L}"], cache
 
 
+def backward(params, cache, probs, y):
+    # probs: (N, C)  y: (N,)  ->  grads: dict with the same keys/shapes as params
+    N = len(y)
+    L = len(params) // 2
+    grads = {}
+
+    # Step A: gradient at the output layer
+    dZ = probs.copy()
+    dZ[np.arange(N), y] -= 1
+    dZ /= N
+
+    # Step B: walk from the last layer back to the first
+    for l in range(L, 0, -1):
+        grads[f"W{l}"] = cache[f"A{l - 1}"].T @ dZ
+        grads[f"b{l}"] = dZ.sum(axis=0)
+
+        if l > 1:
+            dA_prev = dZ @ params[f"W{l}"].T
+            dZ = dA_prev * relu_grad(cache[f"Z{l - 1}"])
+
+    return grads
