@@ -84,3 +84,9 @@ def compute_loss(params, X, y):
     return cross_entropy(softmax(logits), y)
 
 
+def loss_and_grads(params, X, y):
+    logits, cache = forward(params, X)
+    probs = softmax(logits)
+    loss = cross_entropy(probs, y)
+    grads = backward(params, cache, probs, y)
+    return loss, grads
