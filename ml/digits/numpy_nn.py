@@ -109,3 +109,26 @@ def predict(params, X):
 def accuracy(y_true, y_pred):
     return np.mean(y_true == y_pred)
 
+
+def train(params, X_tr, y_tr, X_val, y_val, epochs=10, batch_size=64, lr=0.1, seed=42):
+    rng = np.random.default_rng(seed)
+    history = {"train_loss": [], "val_loss": [], "val_acc": []}
+
+    for epoch in range(1, epochs + 1):
+        batch_losses = []
+        for Xb, yb in batches(X_tr, y_tr, batch_size, rng):
+            loss, grads = loss_and_grads(params, Xb, yb)
+            sgd_step(params, grads, lr)
+            batch_losses.append(loss)
+
+        train_loss = np.mean(batch_losses)
+        val_loss = compute_loss(params, X_val, y_val)
+        val_acc = accuracy(y_val, predict(params, X_val))
+
+        history["train_loss"].append(train_loss)
+        history["val_loss"].append(val_loss)
+        history["val_acc"].append(val_acc)
+        print(f"epoch {epoch:2d}  train_loss {train_loss:.4f}  "
+              f"val_loss {val_loss:.4f}  val_acc {val_acc:.4f}")
+
+    return history
