@@ -1,5 +1,5 @@
 import numpy as np
-
+from digits.data import batches
 
 def init_params(layer_sizes, seed=42):
     rng = np.random.default_rng(seed)
@@ -92,3 +92,6 @@ def loss_and_grads(params, X, y):
     return loss, grads
 
 
+def sgd_step(params, grads, lr):
+    for key in params:
+        params[key] -= lr * grads[key]
