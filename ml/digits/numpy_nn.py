@@ -95,3 +95,16 @@ def loss_and_grads(params, X, y):
 def sgd_step(params, grads, lr):
     for key in params:
         params[key] -= lr * grads[key]
+
+
+def predict_proba(params, X):
+    logits, _ = forward(params, X)
+    return softmax(logits)
+
+
+def predict(params, X):
+    return np.argmax(predict_proba(params, X), axis=1)
+
+
+def accuracy(y_true, y_pred):
+    return np.mean(y_true == y_pred)
