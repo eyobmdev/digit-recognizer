@@ -90,3 +90,5 @@ def loss_and_grads(params, X, y):
     loss = cross_entropy(probs, y)
     grads = backward(params, cache, probs, y)
     return loss, grads
+
+
