@@ -108,3 +108,4 @@ def predict(params, X):
 
 def accuracy(y_true, y_pred):
     return np.mean(y_true == y_pred)
+
