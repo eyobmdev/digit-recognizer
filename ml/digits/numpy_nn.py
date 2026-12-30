@@ -77,3 +77,10 @@ def backward(params, cache, probs, y):
             dZ = dA_prev * relu_grad(cache[f"Z{l - 1}"])
 
     return grads
+
+
+def compute_loss(params, X, y):
+    logits, _ = forward(params, X)
+    return cross_entropy(softmax(logits), y)
+
+
