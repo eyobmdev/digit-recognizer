@@ -1,5 +1,7 @@
 import numpy as np
 from digits.data import batches
+import os
+
 
 def init_params(layer_sizes, seed=42):
     rng = np.random.default_rng(seed)
@@ -132,3 +134,14 @@ def train(params, X_tr, y_tr, X_val, y_val, epochs=10, batch_size=64, lr=0.1, se
               f"val_loss {val_loss:.4f}  val_acc {val_acc:.4f}")
 
     return history
+
+
+def save(params, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    np.savez(path, **params)
+
+
+def load(path):
+    data = np.load(path)
+    return {key: data[key] for key in data.files}
+
