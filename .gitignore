@@ -1,5 +1,6 @@
 ./ml/.env
 ml/data/mnist/
+ml/check.py
 ml/data/mnist_images/
 artifacts/
 .venv/
